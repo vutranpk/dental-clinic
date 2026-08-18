@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dental CLINIC - Viện Nha Khoa Thẩm Mỹ & Kiến Tạo Nụ Cười Editorial Cao Cấp. Bọc răng sứ Veneer, Niềng răng Invisalign, Trồng răng Implant.">
+  <title>Dental CLINIC | Nụ Cười Tỏa Sáng - Đẳng Cấp Thẩm Mỹ</title>
+
+  <!-- Google Fonts Import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Roboto+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-blue': '#1D314E',
+            'dark-gray': '#313131',
+            'med-gray': '#8F8F8F',
+            'pure-white': '#FFFFFF',
+            'off-white': '#F9FAFB',
+          },
+          fontFamily: {
+            body: ['Inter', 'sans-serif'],
+            display: ['Inter', 'sans-serif'],
+            condensed: ['Roboto Condensed', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Main Stylesheet (temporary until fully migrated) -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-pure-white text-dark-gray">
+
+  <!-- ==================== SITE HEADER GLASS BACKGROUND ==================== -->
+  <div class="site-header-glass site-header-glass--transparent"></div>
+
+  <!-- ==================== SITE HEADER ==================== -->
+  <header class="site-header site-header--transparent">
+    <div class="w-full px-6 md:px-12 xl:px-24 flex items-center justify-between py-4">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" data-i18n-html="header.logo">
+        DENTAL<br>CLINIC
+      </a>
+
+      <!-- Desktop Navigation & Actions (Grouped on Right) -->
+      <div class="hidden lg:flex items-center gap-12">
+        <!-- Desktop Navigation Menu -->
+        <nav class="flex items-center gap-8">
+          <a href="#about" class="nav-link" data-i18n="header.nav.about">Về Chúng Tôi</a>
+          <a href="#team" class="nav-link" data-i18n="header.nav.doctors">Đội Ngũ Bác Sĩ</a>
+          <a href="#services" class="nav-link" data-i18n="header.nav.services">Dịch Vụ</a>
+          <a href="#pricing" class="nav-link" data-i18n="header.nav.pricing">Bảng Giá</a>
+        </nav>
+
+        <!-- Desktop Header Actions (Lang + CTA) -->
+        <div class="flex items-center gap-6">
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn active" data-lang="vi" data-i18n="header.lang.vn">VN</button>
+            <span class="lang-divider">|</span>
+            <button type="button" class="lang-btn" data-lang="en" data-i18n="header.lang.en">EN</button>
+          </div>
+          <a href="#booking" class="btn-header">
+            <span data-i18n="header.cta">Tư Vấn Ngay</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden" aria-label="Mở menu di động" data-i18n-aria="header.mobile_menu_aria">
+        <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE NAVIGATION DRAWER (full screen, sibling of header) ==================== -->
+  <div id="mobile-menu" class="mobile-menu-drawer" aria-hidden="true">
+    <!-- Nav Links — centered vertically -->
+    <nav class="flex flex-col gap-1 flex-1">
+      <a href="#about" class="mobile-nav-link" data-i18n="header.mobile_nav.about">Về Chúng Tôi</a>
+      <a href="#team" class="mobile-nav-link" data-i18n="header.mobile_nav.doctors">Chuyên Gia</a>
+      <a href="#services" class="mobile-nav-link" data-i18n="header.mobile_nav.services">Dịch Vụ</a>
+      <a href="#pricing" class="mobile-nav-link" data-i18n="header.mobile_nav.pricing">Bảng Giá</a>
+    </nav>
+
+    <!-- Footer: Lang + CTA -->
+    <div class="flex flex-col gap-4 pt-8 border-t border-neutral-100 mt-8">
+      <div class="flex items-center gap-3">
+        <button type="button" class="mobile-lang-btn active" data-lang="vi" data-i18n="header.lang.vn">VN</button>
+        <span class="mobile-lang-divider">|</span>
+        <button type="button" class="mobile-lang-btn" data-lang="en" data-i18n="header.lang.en">EN</button>
+      </div>
+      <a href="#booking" class="mobile-cta-btn" data-i18n="header.cta">Tư Vấn Ngay</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <div id="hero-scroll-wrapper" class="hero-scroll-wrapper">
+      <section id="hero" class="hero-section hero-sticky-container">
+        
+        <!-- Canvas Background (FREE, NOT IN CONTAINER) -->
+        <canvas id="hero-scroll-canvas" class="hero-video-bg object-cover" width="1920" height="1080"></canvas>
+
+        <div class="hero-inner-container hero-overlay-container w-full">
+          <div class="w-full px-6 md:px-12 xl:px-24 pointer-events-auto">
+            
+            <div class="hero-layout-grid">
+              
+              <!-- LEFT: Typography & Contact -->
+              <div class="hero-left-content">
+                <div class="hero-label-row mb-8">
+                  <span class="hero-badge" data-i18n-html="hero.badge">
+                    EST. 2009 &bull; DUBLIN, IRELAND
+                  </span>
+                </div>
+                
+                <h1 class="hero-title-new" data-i18n-html="hero.title">
+                  <strong>Nụ Cười Rạng Rỡ</strong><br>
+                  Bắt Đầu Tại Đây
+                </h1>
+              </div>
+
+              <!-- RIGHT: Floating Cards -->
+              <div class="hero-right-cards">
+                
+                <!-- Card 1: 15+ Years -->
+                <a href="#about" class="hero-floating-card hero-floating-card--dark glass-card-dark">
+                  <div class="hero-floating-card__content-text">
+                    <p class="hero-floating-card__subtitle" data-i18n-html="hero.card1_subtitle">Năm kinh nghiệm <strong>chuyên môn</strong> trong chăm sóc bệnh nhân</p>
+                    <div class="hero-floating-card__bottom">
+                      <h3 class="hero-floating-card__number" data-i18n="hero.card1_stat">12+</h3>
+                    </div>
+                  </div>
+                </a>
+
+                <!-- Card 2: 99% Satisfaction -->
+                <a href="#testimonials" class="hero-floating-card hero-floating-card--light glass-card-light">
+                  <div class="hero-floating-card__content-text">
+                    <p class="hero-floating-card__subtitle" data-i18n-html="hero.card2_subtitle">Tỷ lệ bệnh nhân <strong>hài lòng</strong> với chất lượng dịch vụ</p>
+                    <div class="hero-floating-card__bottom">
+                      <h3 class="hero-floating-card__number" data-i18n="hero.card2_stat">99%</h3>
+                    </div>
+                  </div>
+                </a>
+
+              </div>
+
+            </div>
+            
+          </div>
+        </div>
+      <!-- Scroll Indicator removed for clean layout -->
+    </section>
+  </div>
+
+    <!-- OVERLAP WRAPPER to create sticky hero reveal effect -->
+    <div class="content-overlap-wrapper hero-overlap-section">
+
+      <!-- ==================== 2. PARTNER MARQUEE ==================== -->
+      <section class="partner-marquee-section py-8 bg-pure-white border-b border-neutral-300">
+        <div class="partner-marquee">
+          <div class="partner-marquee__track">
+            <!-- Set 1 -->
+            <div class="partner-marquee__content">
+              <div class="partner-marquee__item" data-i18n="partners.item1">Invisalign</div>
+              <div class="partner-marquee__item" data-i18n="partners.item2">Straumann</div>
+              <div class="partner-marquee__item" data-i18n="partners.item3">Nobel Biocare</div>
+              <div class="partner-marquee__item" data-i18n="partners.item4">3M Oral Care</div>
+              <div class="partner-marquee__item" data-i18n="partners.item5">Dentsply Sirona</div>
+              <div class="partner-marquee__item" data-i18n="partners.item6">Ivoclar</div>
+            </div>
+            <!-- Set 2 (for seamless loop) -->
+            <div class="partner-marquee__content" aria-hidden="true">
+              <div class="partner-marquee__item" data-i18n="partners.item1">Invisalign</div>
+              <div class="partner-marquee__item" data-i18n="partners.item2">Straumann</div>
+              <div class="partner-marquee__item" data-i18n="partners.item3">Nobel Biocare</div>
+              <div class="partner-marquee__item" data-i18n="partners.item4">3M Oral Care</div>
+              <div class="partner-marquee__item" data-i18n="partners.item5">Dentsply Sirona</div>
+              <div class="partner-marquee__item" data-i18n="partners.item6">Ivoclar</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <!-- ==================== 2. ABOUT US SECTION (EDITORIAL) ==================== -->
+    <section id="about" class="editorial-about pt-32 pb-12 md:py-24 lg:py-40 bg-white overflow-hidden">
+      
+      <!-- Unified Section Header -->
+      <div class="container mx-auto px-6 max-w-[1440px]">
+        <div class="editorial-section-header">
+          <div class="editorial-section-header__left" data-reveal="fade-up">
+            <h2 class="editorial-section-header__title" data-i18n-html="about.title">
+              Hơn 12 năm <strong>kinh nghiệm</strong><br>
+              chăm sóc chuyên sâu<br>
+              <strong>cho nụ cười của bạn</strong>
+            </h2>
+          </div>
+          <div class="editorial-section-header__right" data-reveal="fade-up" data-reveal-delay="0.15s">
+            <p class="editorial-section-header__desc" data-i18n-html="about.desc_main">
+              Tại phòng khám của chúng tôi, <strong>sự thoải mái và sức khỏe răng miệng của bạn</strong> là ưu tiên hàng đầu. Với hơn 12 năm kinh nghiệm trong ngành nha khoa, chúng tôi kết hợp <strong>công nghệ hiện đại</strong> với sự chăm sóc tận tâm để đảm bảo mỗi lần khám đều nhẹ nhàng và hiệu quả.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-about__container">
+        <!-- Image 1: Clinic Interior -->
+        <div class="editorial-about__img-1" data-reveal="fade-up">
+          <img src="assets/images/about-1.jpg" alt="Nội thất phòng khám" data-i18n-alt="about.img1_alt">
+        </div>
+
+        <!-- Image 2: Doctor Working (B&W) -->
+        <div class="editorial-about__img-2" data-reveal="fade-up" data-reveal-delay="0.15s">
+          <img src="assets/images/about-2.jpg" alt="Bác sĩ đang điều trị" class="grayscale" data-i18n-alt="about.img2_alt">
+        </div>
+
+        <!-- Image 3: Reception (B&W) -->
+        <div class="editorial-about__img-3" data-reveal="fade-up" data-reveal-delay="0.3s">
+          <img src="assets/images/about-3.jpg" alt="Khu vực lễ tân" class="grayscale" data-i18n-alt="about.img3_alt">
+        </div>
+
+        <!-- Text Block 2 (Bottom Left Desktop, Top Mobile) -->
+        <div class="editorial-about__desc-2" data-reveal="fade-up" data-reveal-delay="0.2s">
+          <p data-i18n-html="about.desc_sec">
+            Đội ngũ của chúng tôi luôn tận tâm <strong>kiến tạo nụ cười khỏe mạnh</strong>, tự tin cho khách hàng mọi lứa tuổi.
+          </p>
+        </div>
+
+        <!-- CTA -->
+        <div class="editorial-about__cta" data-reveal="fade-up" data-reveal-delay="0.35s">
+          <a href="#booking" class="editorial-about__cta-link">
+            <span data-i18n-html="about.cta">Đặt Lịch<br>Tư Vấn</span>
+            <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.5 TEAM SECTION ==================== -->
+    <section id="team" class="editorial-team py-16 md:py-24 lg:py-32">
+      
+      <!-- Unified Section Header -->
+      <div class="container mx-auto px-6 max-w-[1440px]">
+        <div class="editorial-section-header">
+          <div class="editorial-section-header__left" data-reveal="fade-up">
+            <h2 class="editorial-section-header__title" data-i18n-html="team.title">
+              Đội Ngũ <strong>Chuyên Gia</strong><br>
+              Tận Tâm Vì <strong>Sự Thoải Mái</strong><br>
+              và <strong>Sức Khỏe Của Bạn</strong>
+            </h2>
+          </div>
+          <div class="editorial-section-header__right flex flex-col justify-between" data-reveal="fade-up" data-reveal-delay="0.15s">
+            <p class="editorial-section-header__desc" data-i18n-html="team.desc">
+              <strong>Mỗi chuyên gia</strong> tại phòng khám chúng tôi đều kết hợp kinh nghiệm, sự chính xác và <strong>sự tôn trọng chân thành</strong> dành cho từng bệnh nhân.
+            </p>
+            <!-- Arrows -->
+            <div class="editorial-slider-nav hidden lg:flex gap-4 mt-8">
+              <button class="slider-arrow slider-arrow--prev js-team-prev" aria-label="Trước" data-i18n-aria="team.prev_aria">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+              <button class="slider-arrow slider-arrow--next js-team-next" aria-label="Sau" data-i18n-aria="team.next_aria">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-team__container mx-auto px-6 mt-12 w-full max-w-[1440px]">
+
+        <!-- Team Grid / Slider -->
+        <div class="editorial-team__grid js-team-slider" data-reveal="fade-up" data-reveal-delay="0.2s">
+          <!-- Member 1 -->
+          <div class="editorial-team__member">
+            <div class="editorial-team__img-wrapper">
+              <img src="assets/images/team-1.jpg" alt="BS. Lucas Moreau" class="grayscale" data-i18n-alt="team.doc1.name">
+            </div>
+            <h3 class="editorial-team__name" data-i18n="team.doc1.name">BS. Lucas Moreau</h3>
+            <p class="editorial-team__role" data-i18n="team.doc1.role">Chuyên Gia Phục Hình Răng</p>
+          </div>
+          <!-- Member 2 -->
+          <div class="editorial-team__member">
+            <div class="editorial-team__img-wrapper">
+              <img src="assets/images/team-2.jpg" alt="BS. Daniel Hughes" class="grayscale" data-i18n-alt="team.doc2.name">
+            </div>
+            <h3 class="editorial-team__name" data-i18n="team.doc2.name">BS. Daniel Hughes</h3>
+            <p class="editorial-team__role" data-i18n="team.doc2.role">Bác Sĩ Phẫu Thuật Hàm Mặt</p>
+          </div>
+          <!-- Member 3 -->
+          <div class="editorial-team__member">
+            <div class="editorial-team__img-wrapper">
+              <img src="assets/images/team-3.jpg" alt="BS. Olivia Bennett" class="grayscale" data-i18n-alt="team.doc3.name">
+            </div>
+            <h3 class="editorial-team__name" data-i18n="team.doc3.name">BS. Olivia Bennett</h3>
+            <p class="editorial-team__role" data-i18n="team.doc3.role">Bác Sĩ Nha Khoa Trẻ Em</p>
+          </div>
+          <!-- Member 4 -->
+          <div class="editorial-team__member">
+            <div class="editorial-team__img-wrapper">
+              <img src="assets/images/team-4.jpg" alt="BS. Marcus Johnson" class="grayscale" data-i18n-alt="team.doc4.name">
+            </div>
+            <h3 class="editorial-team__name" data-i18n="team.doc4.name">BS. Marcus Johnson</h3>
+            <p class="editorial-team__role" data-i18n="team.doc4.role">Chuyên Gia Chỉnh Nha</p>
+          </div>
+          <!-- Member 5 -->
+          <div class="editorial-team__member">
+            <div class="editorial-team__img-wrapper">
+              <img src="assets/images/team-5.jpg" alt="BS. Elena Rostova" class="grayscale" data-i18n-alt="team.doc5.name">
+            </div>
+            <h3 class="editorial-team__name" data-i18n="team.doc5.name">BS. Elena Rostova</h3>
+            <p class="editorial-team__role" data-i18n="team.doc5.role">Chuyên Gia Nha Chu</p>
+          </div>
+          <!-- Member 6 -->
+          <div class="editorial-team__member">
+            <div class="editorial-team__img-wrapper">
+              <img src="assets/images/team-6.jpg" alt="BS. Carlos Mendes" class="grayscale" data-i18n-alt="team.doc6.name">
+            </div>
+            <h3 class="editorial-team__name" data-i18n="team.doc6.name">BS. Carlos Mendes</h3>
+            <p class="editorial-team__role" data-i18n="team.doc6.role">Chuyên Gia Điều Trị Nội Nha</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. SERVICES SECTION (EDITORIAL) ==================== -->
+    <section id="services" class="editorial-services pt-32 pb-12 md:py-24 lg:py-32">
+      
+      <!-- Unified Section Header -->
+      <div class="container mx-auto px-6 max-w-[1440px]">
+        <div class="editorial-section-header">
+          <div class="editorial-section-header__left" data-reveal="fade-up">
+            <h2 class="editorial-section-header__title" data-i18n-html="services.title">
+              <strong>Giải Pháp Chăm Sóc Toàn Diện</strong><br>
+              Cho Nụ Cười <strong>Khỏe & Đẹp Rạng Rỡ</strong>
+            </h2>
+          </div>
+          <div class="editorial-section-header__right flex flex-col justify-between" data-reveal="fade-up" data-reveal-delay="0.15s">
+            <p class="editorial-section-header__desc" data-i18n-html="services.desc">
+              Chúng tôi cung cấp các dịch vụ nha khoa toàn diện giúp nụ cười của bạn luôn khỏe mạnh, vững chắc và đẹp rạng ngời. Đội ngũ kết hợp <strong>công nghệ hiện đại</strong> với sự chăm sóc cá nhân hóa để mang lại <strong>kết quả tối ưu.</strong>
+            </p>
+            <!-- Arrows -->
+            <div class="editorial-slider-nav hidden lg:flex gap-4 mt-8">
+              <button class="slider-arrow slider-arrow--prev" aria-label="Trước" data-i18n-aria="services.prev_aria">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+              <button class="slider-arrow slider-arrow--next" aria-label="Sau" data-i18n-aria="services.next_aria">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-6 mt-12 max-w-[1440px]">
+        
+        <div class="w-full">
+            <!-- Slider -->
+            <div class="editorial-services__slider w-full" data-reveal="fade-up" data-reveal-delay="0.2s">
+              
+              <!-- Card 1 -->
+              <div class="editorial-services__slide">
+                <div class="editorial-service-card">
+                  <div>
+                    <h3 class="editorial-service-card__title" data-i18n-html="services.card1.title">Nha Khoa<br>Điều Trị</h3>
+                    <p class="editorial-service-card__desc" data-i18n-html="services.card1.desc">Điều trị sâu răng,<br>viêm tủy và phục hồi<br>răng hư tổn</p>
+                  </div>
+                  <img src="assets/images/service_1_treatment.jpg" alt="Nha Khoa Điều Trị" class="editorial-service-card__img" />
+                  <div class="editorial-service-card__num">01</div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="editorial-services__slide">
+                <div class="editorial-service-card">
+                  <div>
+                    <h3 class="editorial-service-card__title" data-i18n-html="services.card2.title">Vệ Sinh<br>Chuyên Nghiệp</h3>
+                    <p class="editorial-service-card__desc" data-i18n-html="services.card2.desc">Làm sạch, phòng ngừa<br>bệnh nha khoa và<br>chăm sóc nướu</p>
+                  </div>
+                  <img src="assets/images/service_2_cleaning.jpg" alt="Vệ Sinh Chuyên Nghiệp" class="editorial-service-card__img" />
+                  <div class="editorial-service-card__num">02</div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="editorial-services__slide">
+                <div class="editorial-service-card">
+                  <div>
+                    <h3 class="editorial-service-card__title" data-i18n-html="services.card3.title">Cấy Ghép Implant &<br>Phẫu Thuật</h3>
+                    <p class="editorial-service-card__desc" data-i18n-html="services.card3.desc">Giải pháp an toàn<br>và bền vững cho răng<br>đã mất</p>
+                  </div>
+                  <img src="assets/images/service_3_implant.jpg" alt="Cấy Ghép Implant" class="editorial-service-card__img" />
+                  <div class="editorial-service-card__num">03</div>
+                </div>
+              </div>
+
+              <!-- Card 4 (Cosmetic) -->
+              <div class="editorial-services__slide">
+                <div class="editorial-service-card">
+                  <div>
+                    <h3 class="editorial-service-card__title" data-i18n-html="services.card4.title">Nha Khoa<br>Thẩm Mỹ</h3>
+                    <p class="editorial-service-card__desc" data-i18n-html="services.card4.desc">Dán sứ Veneer, tẩy<br>trắng răng và thiết kế<br>nụ cười</p>
+                  </div>
+                  <img src="assets/images/service_4_cosmetic.jpg" alt="Nha Khoa Thẩm Mỹ" class="editorial-service-card__img" />
+                  <div class="editorial-service-card__num">04</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+    </section>
+
+
+    <!-- ==================== 5. PATIENTS / RESULTS SECTION ==================== -->
+    <section id="testimonials" class="editorial-results pt-32 pb-12 md:py-24 lg:py-32 bg-white">
+      
+      <!-- Unified Section Header -->
+      <div class="container mx-auto px-6 max-w-[1440px]">
+        <div class="editorial-section-header">
+          <div class="editorial-section-header__left" data-reveal="fade-up">
+            <h2 class="editorial-section-header__title" data-i18n-html="testimonials.title">
+              Khách Hàng <strong>Tin Tưởng Chúng Tôi</strong> —<br>
+              Kết Quả Là <strong>Minh Chứng Rõ Ràng Nhất</strong>
+            </h2>
+          </div>
+          <div class="editorial-section-header__right flex flex-col justify-between" data-reveal="fade-up" data-reveal-delay="0.15s">
+            <p class="editorial-section-header__desc" data-i18n-html="testimonials.desc">
+              Mỗi nụ cười bạn thấy ở đây đều là câu chuyện về <strong>sự chăm sóc, tính chính xác và sự thay đổi tích cực</strong>. Chúng tôi tập trung vào <strong>kết quả thực tế</strong> giúp bệnh nhân tự tin mỗi ngày.
+            </p>
+            <!-- Arrows -->
+            <div class="editorial-slider-nav hidden lg:flex gap-4 mt-8">
+              <button class="slider-arrow slider-arrow--prev js-results-prev" aria-label="Trước" data-i18n-aria="testimonials.prev_aria">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+              <button class="slider-arrow slider-arrow--next js-results-next" aria-label="Sau" data-i18n-aria="testimonials.next_aria">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full mt-12 overflow-hidden" data-reveal="fade-up" data-reveal-delay="0.2s">
+        <div class="editorial-results__slider js-results-slider pr-6 lg:pr-12">
+          
+          <!-- Card 1 -->
+          <article class="editorial-results__slide">
+            <div class="testimonial-card">
+              <img src="assets/images/testimonial-1.jpg" alt="Minh Anh - Sau điều trị" class="testimonial-card__bg-img" data-i18n-alt="testimonials.card1.after_alt">
+              
+              <div class="testimonial-card__content">
+                <svg class="testimonial-card__quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M10 11l-2 4"></path><path d="M20 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M20 11l-2 4"></path></svg>
+                <p class="testimonial-card__text" data-i18n-html="testimonials.card1.quote">
+                  "Nụ cười mới giúp tôi hoàn toàn <strong>tự tin khi giao tiếp</strong> và mở ra nhiều cơ hội sự nghiệp."
+                </p>
+                <div class="testimonial-card__author">
+                  &mdash; <span class="testimonial-card__name" data-i18n="testimonials.card1.name">Chị Minh Anh</span><span class="testimonial-card__separator">,</span>
+                  <span class="testimonial-card__service" data-i18n="testimonials.card1.service">Dán Răng Sứ Veneer</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="editorial-results__slide">
+            <div class="testimonial-card">
+              <img src="assets/images/testimonial-2.jpg" alt="Lan Phương - Sau điều trị" class="testimonial-card__bg-img" data-i18n-alt="testimonials.card2.after_alt">
+              
+              <div class="testimonial-card__content">
+                <svg class="testimonial-card__quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M10 11l-2 4"></path><path d="M20 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M20 11l-2 4"></path></svg>
+                <p class="testimonial-card__text" data-i18n-html="testimonials.card2.quote">
+                  "Quá trình trồng răng diễn ra vô cùng nhẹ nhàng, không đau đớn như tôi từng nghĩ. Rất hài lòng."
+                </p>
+                <div class="testimonial-card__author">
+                  &mdash; <span class="testimonial-card__name" data-i18n="testimonials.card2.name">Chị Lan Phương</span><span class="testimonial-card__separator">,</span>
+                  <span class="testimonial-card__service" data-i18n="testimonials.card2.service">Trồng Răng Imperial Implant</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="editorial-results__slide">
+            <div class="testimonial-card">
+              <img src="assets/images/testimonial-3.jpg" alt="Hoàng Nam - Sau điều trị" class="testimonial-card__bg-img" data-i18n-alt="testimonials.card3.after_alt">
+              
+              <div class="testimonial-card__content">
+                <svg class="testimonial-card__quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M10 11l-2 4"></path><path d="M20 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M20 11l-2 4"></path></svg>
+                <p class="testimonial-card__text" data-i18n-html="testimonials.card3.quote">
+                  "Từ ngày niềng răng trong suốt, tôi tự tin giao tiếp hơn hẳn. Bác sĩ theo dõi rất sát sao."
+                </p>
+                <div class="testimonial-card__author">
+                  &mdash; <span class="testimonial-card__name" data-i18n="testimonials.card3.name">Chú Hoàng Nam</span><span class="testimonial-card__separator">,</span>
+                  <span class="testimonial-card__service" data-i18n="testimonials.card3.service">Niềng Răng Invisalign</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="editorial-results__slide">
+            <div class="testimonial-card">
+              <img src="assets/images/testimonial-4.jpg" alt="Thu Thảo - Sau điều trị" class="testimonial-card__bg-img" data-i18n-alt="testimonials.card4.after_alt">
+              
+              <div class="testimonial-card__content">
+                <svg class="testimonial-card__quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M10 11l-2 4"></path><path d="M20 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M20 11l-2 4"></path></svg>
+                <p class="testimonial-card__text" data-i18n-html="testimonials.card4.quote">
+                  "Răng tôi sáng lên hẳn 3 tông chỉ sau 1 lần tẩy trắng. Không hề bị ê buốt như tôi từng sợ."
+                </p>
+                <div class="testimonial-card__author">
+                  &mdash; <span class="testimonial-card__name" data-i18n="testimonials.card4.name">Cô Thu Thảo</span><span class="testimonial-card__separator">,</span>
+                  <span class="testimonial-card__service" data-i18n="testimonials.card4.service">Tẩy Trắng Răng Laser</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="editorial-results__slide">
+            <div class="testimonial-card">
+              <img src="assets/images/testimonial-5.jpg" alt="Khánh Linh - Sau điều trị" class="testimonial-card__bg-img" data-i18n-alt="testimonials.card5.after_alt">
+              
+              <div class="testimonial-card__content">
+                <svg class="testimonial-card__quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M10 11l-2 4"></path><path d="M20 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M20 11l-2 4"></path></svg>
+                <p class="testimonial-card__text" data-i18n-html="testimonials.card5.quote">
+                  "Dáng răng sứ tinh tế, màu sắc <strong>trong trẻo tự nhiên</strong> làm sáng bừng toàn bộ khuôn mặt."
+                </p>
+                <div class="testimonial-card__author">
+                  &mdash; <span class="testimonial-card__name" data-i18n="testimonials.card5.name">Chị Khánh Linh</span><span class="testimonial-card__separator">,</span>
+                  <span class="testimonial-card__service" data-i18n="testimonials.card5.service">Phục Hình Răng Sứ</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="editorial-results__slide">
+            <div class="testimonial-card">
+              <img src="assets/images/testimonial-6.jpg" alt="Bảo Ngọc - Sau điều trị" class="testimonial-card__bg-img" data-i18n-alt="testimonials.card6.after_alt">
+              
+              <div class="testimonial-card__content">
+                <svg class="testimonial-card__quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M10 11l-2 4"></path><path d="M20 11h-4a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2z"></path><path d="M20 11l-2 4"></path></svg>
+                <p class="testimonial-card__text" data-i18n-html="testimonials.card6.quote">
+                  "Dịch vụ nha khoa thẩm mỹ ở đây rất tốt. Bác sĩ tận tâm, trang thiết bị hiện đại. Vote 5 sao!"
+                </p>
+                <div class="testimonial-card__author">
+                  &mdash; <span class="testimonial-card__name" data-i18n="testimonials.card6.name">Chị Bảo Ngọc</span><span class="testimonial-card__separator">,</span>
+                  <span class="testimonial-card__service" data-i18n="testimonials.card6.service">Thiết Kế Nụ Cười 3D</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PRICING SECTION (EDITORIAL) ==================== -->
+    <section id="pricing" class="editorial-pricing pt-32 pb-12 md:py-24 lg:py-32 bg-white">
+      
+      <!-- Unified Section Header -->
+      <div class="container mx-auto px-6 max-w-[1440px]">
+        <div class="editorial-section-header">
+          <div class="editorial-section-header__left" data-reveal="fade-up">
+            <h2 class="editorial-section-header__title" data-i18n-html="pricing.title">
+              Dịch Vụ<br>
+              <strong>Nổi Bật & Độc Quyền</strong>
+            </h2>
+          </div>
+          <div class="editorial-section-header__right" data-reveal="fade-up" data-reveal-delay="0.15s">
+            <p class="editorial-section-header__desc" data-i18n-html="pricing.desc">
+              Các gói dịch vụ cao cấp được thiết kế dành riêng cho những ai tìm kiếm <strong>tiêu chuẩn nha khoa vượt trội</strong> với <strong>công nghệ tiên tiến nhất</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-6 max-w-7xl">
+        
+        <div class="editorial-pricing__list">
+          
+          <!-- Item 1 -->
+          <div class="editorial-pricing__item group" data-reveal="fade-up">
+            <div class="editorial-pricing__item-info">
+              <span class="editorial-pricing__item-num">01</span>
+              <div>
+                <h3 class="editorial-pricing__item-title" data-i18n="pricing.item1.title">Nha Khoa Tổng Quát</h3>
+                <p class="editorial-pricing__item-desc" data-i18n="pricing.item1.desc">Khám tổng quát, chụp X-quang 3D, cạo vôi răng và tẩy trắng laser.</p>
+              </div>
+            </div>
+            <div class="editorial-pricing__item-price">
+              <span class="editorial-pricing__item-label" data-i18n="pricing.from">Từ</span>
+              <span class="editorial-pricing__item-amount"><span data-i18n="pricing.item1.amount">1.5 Tr</span> <span class="text-sm font-normal text-neutral-400" data-i18n="pricing.item1.unit">VNĐ</span></span>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="editorial-pricing__item group" data-reveal="fade-up" data-reveal-delay="0.1s">
+            <div class="editorial-pricing__item-info">
+              <span class="editorial-pricing__item-num">02</span>
+              <div>
+                <h3 class="editorial-pricing__item-title" data-i18n="pricing.item2.title">Dán Sứ Veneer Smile Design</h3>
+                <p class="editorial-pricing__item-desc" data-i18n="pricing.item2.desc">Sứ Emax siêu mỏng 0.2mm, thiết kế 3D cá nhân hóa, bảo hành 15 năm.</p>
+              </div>
+            </div>
+            <div class="editorial-pricing__item-price">
+              <span class="editorial-pricing__item-label" data-i18n="pricing.from">Từ</span>
+              <span class="editorial-pricing__item-amount"><span data-i18n="pricing.item2.amount">8.0 Tr</span> <span class="text-sm font-normal text-neutral-400" data-i18n="pricing.item2.unit">VNĐ/Răng</span></span>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="editorial-pricing__item group" data-reveal="fade-up" data-reveal-delay="0.2s">
+            <div class="editorial-pricing__item-info">
+              <span class="editorial-pricing__item-num">03</span>
+              <div>
+                <h3 class="editorial-pricing__item-title" data-i18n="pricing.item3.title">Trồng Răng Imperial Implant</h3>
+                <p class="editorial-pricing__item-desc" data-i18n="pricing.item3.desc">Trụ Straumann Thụy Sĩ, phẫu thuật vô trùng, bảo hành trọn đời.</p>
+              </div>
+            </div>
+            <div class="editorial-pricing__item-price">
+              <span class="editorial-pricing__item-label" data-i18n="pricing.from">Từ</span>
+              <span class="editorial-pricing__item-amount"><span data-i18n="pricing.item3.amount">22.0 Tr</span> <span class="text-sm font-normal text-neutral-400" data-i18n="pricing.item3.unit">VNĐ/Trụ</span></span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 7. BOOKING SECTION (TAILWIND) ==================== -->
+    <section id="booking" class="bg-brand-blue pt-32 pb-12 md:py-24 lg:py-40">
+      
+      <!-- Unified Section Header -->
+      <div class="container mx-auto px-6 max-w-[1440px]">
+        <div class="flex flex-col lg:flex-row justify-between items-start gap-8 lg:gap-16 mb-16 lg:mb-24">
+          <div class="w-full lg:w-[60%]" data-reveal="fade-up">
+            <h2 class="font-display font-light text-[clamp(3rem,6vw,4.5rem)] leading-[1.1] text-pure-white tracking-[-0.02em] m-0" data-i18n-html="booking.title">
+              Đăng Ký<br>
+              <strong class="font-medium">Tư Vấn Riêng</strong>
+            </h2>
+          </div>
+          <div class="w-full lg:w-[35%] lg:pt-4" data-reveal="fade-up" data-reveal-delay="0.15s">
+            <p class="text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.6] text-pure-white/70" data-i18n-html="booking.desc">
+              Trải nghiệm <strong>dịch vụ nha khoa tiêu chuẩn quốc tế</strong>. Vui lòng để lại thông tin, đội ngũ chuyên viên sẽ liên hệ <strong>sắp xếp lịch hẹn riêng</strong> cho bạn.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-6 max-w-7xl flex flex-col items-center justify-center">
+        
+        <form id="booking-form" class="w-full max-w-4xl" data-reveal="fade-up" data-reveal-delay="0.25s">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 mb-16">
+            <!-- Name -->
+            <div id="group-name" class="w-full">
+              <input type="text" id="user_name" name="user_name" required placeholder="Họ và Tên" data-i18n-placeholder="booking.form.name_placeholder" class="w-full bg-transparent border-b border-pure-white/30 py-4 text-xl text-pure-white font-light placeholder:text-pure-white/50 focus:border-pure-white outline-none rounded-none transition-colors">
+            </div>
+            <!-- Phone -->
+            <div id="group-phone" class="w-full">
+              <input type="tel" id="user_phone" name="user_phone" required placeholder="Số Điện Thoại" data-i18n-placeholder="booking.form.phone_placeholder" class="w-full bg-transparent border-b border-pure-white/30 py-4 text-xl text-pure-white font-light placeholder:text-pure-white/50 focus:border-pure-white outline-none rounded-none transition-colors">
+            </div>
+            <!-- Date -->
+            <div id="group-date" class="w-full">
+              <input type="date" id="user_date" name="user_date" required placeholder="Ngày Dự Kiến Đặt Hẹn" data-i18n-placeholder="booking.form.date_placeholder" class="w-full bg-transparent border-b border-pure-white/30 py-4 text-xl text-pure-white font-light placeholder:text-pure-white/50 focus:border-pure-white outline-none rounded-none transition-colors [&::-webkit-calendar-picker-indicator]:invert">
+            </div>
+            <!-- Service -->
+            <div class="w-full">
+              <select id="user_service" name="user_service" class="w-full bg-transparent border-b border-pure-white/30 py-4 text-xl text-pure-white font-light focus:border-pure-white outline-none rounded-none transition-colors appearance-none" required>
+                <option value="" disabled selected hidden class="text-dark-gray" data-i18n="booking.form.select_default">Chọn Dịch Vụ</option>
+                <option value="veneer" class="text-dark-gray" data-i18n="booking.form.opt_veneer">Dán Sứ Veneer Smile Design</option>
+                <option value="invisalign" class="text-dark-gray" data-i18n="booking.form.opt_invisalign">Niềng Răng Invisalign</option>
+                <option value="implant" class="text-dark-gray" data-i18n="booking.form.opt_implant">Trồng Răng Imperial Implant</option>
+                <option value="other" class="text-dark-gray" data-i18n="booking.form.opt_other">Nha Khoa Tổng Quát / Khác</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-12 text-center lg:text-left">
+            <button type="submit" class="inline-flex items-center gap-4 bg-transparent border-none text-pure-white hover:text-pure-white/70 transition-colors cursor-pointer group">
+              <span class="font-display text-lg tracking-[0.1em] uppercase" data-i18n="booking.form.submit_button">Gửi Yêu Cầu</span>
+              <svg class="transition-transform group-hover:translate-x-2" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+          </div>
+        </form>
+        </div>
+    </section>
+    </div> <!-- End content-overlap-wrapper -->
+  </main>
+
+  <!-- ==================== SITE FOOTER (TAILWIND MIGRATED) ==================== -->
+  <!-- ==================== SITE FOOTER (TAILWIND MIGRATED) ==================== -->
+  <footer class="bg-neutral-100 text-dark-gray py-16 md:py-20 lg:py-24">
+    <div class="container mx-auto px-6 max-w-[1440px]">
+      
+      <div class="flex flex-col lg:flex-row gap-12 lg:gap-24 mb-16">
+        
+        <!-- Brand Info -->
+        <div class="flex flex-col gap-6 lg:w-1/3" data-reveal="fade-up">
+          <a href="#" class="brand-logo text-brand-blue" data-i18n-html="header.logo">
+            DENTAL<br>CLINIC
+          </a>
+          <p class="leading-relaxed text-sm lg:text-base text-dark-gray/80" data-i18n-html="footer.desc">
+            Chúng tôi cung cấp <strong>dịch vụ nha khoa toàn diện</strong> giúp nụ cười của bạn luôn <strong>khỏe mạnh, vững chắc và đẹp rạng ngời</strong>. <strong>Công nghệ hiện đại</strong> kết hợp chăm sóc cá nhân hóa mang đến kết quả tối ưu.
+          </p>
+          <!-- Socials -->
+          <div class="flex gap-4 mt-2">
+            <a href="#" class="text-brand-blue hover:text-dark-gray transition-colors" aria-label="TikTok" data-i18n-aria="footer.social_tiktok_aria">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="#" class="text-brand-blue hover:text-dark-gray transition-colors" aria-label="Instagram" data-i18n-aria="footer.social_instagram_aria">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="text-brand-blue hover:text-dark-gray transition-colors" aria-label="Facebook" data-i18n-aria="footer.social_facebook_aria">
+               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links & Info -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:w-2/3" data-reveal="fade-up" data-reveal-delay="0.15s">
+          
+          <div class="flex flex-col gap-4">
+            <h4 class="font-body font-bold text-dark-gray tracking-widest uppercase text-xs mb-2" data-i18n="footer.col1_heading">Explore</h4>
+            <a href="#about" class="text-dark-gray/80 hover:text-brand-blue transition-colors text-sm" data-i18n="footer.nav.about">About Us</a>
+            <a href="#services" class="text-dark-gray/80 hover:text-brand-blue transition-colors text-sm" data-i18n="footer.nav.services">Services</a>
+            <a href="#team" class="text-dark-gray/80 hover:text-brand-blue transition-colors text-sm" data-i18n="footer.nav.doctors">Our Doctors</a>
+            <a href="#testimonials" class="text-dark-gray/80 hover:text-brand-blue transition-colors text-sm" data-i18n="footer.nav.results">Patient Results</a>
+            <a href="#pricing" class="text-dark-gray/80 hover:text-brand-blue transition-colors text-sm" data-i18n="footer.nav.pricing">Pricing</a>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <h4 class="font-body font-bold text-dark-gray tracking-widest uppercase text-xs mb-2" data-i18n="footer.col2_heading">Working Hours</h4>
+            <p class="text-dark-gray/80 text-sm" data-i18n="footer.hours.weekdays">Mon - Fri: 9:00 AM - 7:00 PM</p>
+            <p class="text-dark-gray/80 text-sm" data-i18n="footer.hours.saturday">Sat: 10:00 AM - 4:00 PM</p>
+            <p class="text-dark-gray/80 text-sm" data-i18n="footer.hours.sunday">Sun: Closed</p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <h4 class="font-body font-bold text-dark-gray tracking-widest uppercase text-xs mb-2" data-i18n="footer.col3_heading">Contact</h4>
+            <p class="text-dark-gray/80 text-sm" data-i18n-html="footer.address">123 Main Street,<br>Dublin, Ireland</p>
+            <p class="text-dark-gray/80 mt-2 text-sm" data-i18n-html="footer.contact_details">+353-1234567<br>contact@dentalclinic.com</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-med-gray/20 text-xs text-med-gray">
+        <p data-i18n="footer.copyright">&copy; 2024 Dental CLINIC. All rights reserved.</p>
+        <p><span data-i18n="footer.credits">Design by</span> <span class="font-medium text-dark-gray hover:text-brand-blue hover:underline transition-colors">vutranpk</span></p>
+      </div>
+      
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/scroll-sequence.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+</body>
+</html>

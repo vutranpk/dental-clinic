@@ -1,0 +1,65 @@
+[
+  {
+    "severity": "HIGH",
+    "area": "320px Viewport Overflow",
+    "title": ".review-widget horizontal overflow on 320px viewport",
+    "description": ".review-widget has white-space: nowrap on .review-widget__text, resulting in total element width of ~374px which exceeds the 288px available container width on 320px viewports.",
+    "evidence": "File: css/components.css:211 (.review-widget__text { white-space: nowrap; }). With overflow-x: hidden on body (main.css:27), the right portion of review widget text is clipped/truncated on 320px screens."
+  },
+  {
+    "severity": "HIGH",
+    "area": "320px Viewport Overflow",
+    "title": ".tooltip-tooth overlay clipped by hero-image-container on 320px viewport",
+    "description": ".tooltip-tooth element width (~278px) with style=\"left: 8%\" reaches ~301px on 320px screens, exceeding hero image container width (288px).",
+    "evidence": "File: index.html:124 & css/main.css:237 (.hero-image-container { overflow: hidden; }). The right line and gradient of .tooltip-tooth are visually cut off by overflow: hidden."
+  },
+  {
+    "severity": "HIGH",
+    "area": "Responsive Layout Defect",
+    "title": "Key Metrics Grid hardcoded to 3 columns on mobile (grid-cols-3)",
+    "description": "About section metrics container uses class \"grid grid-cols-3 gap-6\" without mobile-first responsive breakpoints (e.g. grid-cols-1 md:grid-cols-3).",
+    "evidence": "File: index.html:159. At 320px viewport, available width (288px) minus gap-6 (48px total gaps) leaves only 80px per column. Text like \"Năm Kinh Nghiệm\" (90px wide) breaks across 3 awkward single-word lines (\"Năm / Kinh / Nghiệm\")."
+  },
+  {
+    "severity": "MEDIUM",
+    "area": "Fluid Typography & Wrapping",
+    "title": "Hero Title Display Font Sizing on 320px Viewport",
+    "description": "--font-size-display-hero clamps to 40px (2.5rem) minimum at 320px viewport width.",
+    "evidence": "File: css/tokens.css:65. Available container content width at 320px = 288px. Vietnamese title text at 40px font size consumes ~120px-180px per line, forcing title to wrap across 5+ lines on 320px screens."
+  },
+  {
+    "severity": "MEDIUM",
+    "area": "Accessibility & Contrast",
+    "title": "Subtext color --color-neutral-500 fails WCAG AA 4.5:1 ratio for small text",
+    "description": "--color-neutral-500 (#8C7E77) on --color-bg-main (#FAF7F2) yields a contrast ratio of 3.68:1 (below required 4.5:1 for normal body text).",
+    "evidence": "File: css/tokens.css:23 & index.html metrics labels / caption subtext. Causes reduced legibility for body text and metadata."
+  },
+  {
+    "severity": "MEDIUM",
+    "area": "Accessibility & Contrast",
+    "title": "Editorial Taupe accent --color-accent-taupe fails WCAG AA 4.5:1 ratio for uppercase subtitles",
+    "description": "--color-accent-taupe (#8B7E66) on --color-bg-main (#FAF7F2) yields a contrast ratio of 3.76:1 (below required 4.5:1 for 14px uppercase subtitle text).",
+    "evidence": "File: css/tokens.css:35 & css/components.css:548 (.subtitle). Subtitles are 14px bold uppercase text."
+  },
+  {
+    "severity": "MEDIUM",
+    "area": "Typography & Wrapping",
+    "title": "Pill buttons use line-height: 1 (var(--line-height-none)) leading to text collision when wrapped",
+    "description": "Both .btn-pill-black and .btn-pill-secondary explicitly declare \"line-height: var(--line-height-none)\".",
+    "evidence": "File: css/components.css:27 & css/components.css:75. If button text wraps onto 2 lines on small screens or localized text, line height of 1 causes upper and lower text lines to overlap vertically."
+  },
+  {
+    "severity": "LOW",
+    "area": "UI Alignment & Consistency",
+    "title": "Pill Button Height Mismatch between Primary and Secondary CTA",
+    "description": ".btn-pill-black computed height is 44px (padding: 0.875rem 1.75rem) while .btn-pill-secondary computed height is 40px (padding: 0.75rem 1.5rem).",
+    "evidence": "File: css/components.css:18 & css/components.css:68. When placed side by side in flex rows (e.g. Hero CTA row), buttons exhibit a 4px height misalignment."
+  },
+  {
+    "severity": "LOW",
+    "area": "Glassmorphism Degradation",
+    "title": ".btn-pill-secondary background opacity fallback without @supports",
+    "description": ".btn-pill-secondary uses background-color: rgba(255, 255, 255, 0.2) with backdrop-filter: var(--glass-blur-sm) without @supports fallback for browsers/environments lacking backdrop-filter.",
+    "evidence": "File: css/components.css:62. In browsers without backdrop-filter support, button appears as faint 20% white wash against light beige background (#FAF7F2), producing low contrast."
+  }
+]

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Empirical Test Suite - M2 & M3 Verification</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; background: #0f172a; color: #f8fafc; }
+    h1 { color: #38bdf8; border-bottom: 2px solid #334155; padding-bottom: 0.5rem; }
+    .test-card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .test-card.pass { border-left: 6px solid #22c55e; }
+    .test-card.fail { border-left: 6px solid #ef4444; }
+    .test-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
+    .status { padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.85rem; font-weight: bold; }
+    .status.pass { background: #15803d; color: #fff; }
+    .status.fail { background: #b91c1c; color: #fff; }
+    .details { font-family: monospace; font-size: 0.9rem; background: #090d16; padding: 0.75rem; border-radius: 4px; overflow-x: auto; color: #cbd5e1; white-space: pre-wrap; }
+    iframe { width: 100%; height: 600px; border: 1px solid #334155; margin-top: 1rem; background: #fff; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Empirical Test Suite (Milestone 2 & Milestone 3)</h1>
+  <p>Target: Dental CLINIC Landing Page — Testimonials, Keyword Bolding, i18n & Responsive Layout</p>
+
+  <div id="results">Running empirical tests...</div>
+  <iframe id="app-frame" src="../../index.html"></iframe>
+
+  <script>
+    const frame = document.getElementById('app-frame');
+    const resultsDiv = document.getElementById('results');
+
+    frame.onload = function() {
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      const tests = [];
+
+      function assert(name, condition, details) {
+        tests.push({ name, passed: Boolean(condition), details });
+      }
+
+      // Test 1: Testimonials section presence & count of cards
+      const testimonialCards = doc.querySelectorAll('#testimonials .testimonial-card');
+      assert(
+        'Testimonials Cards Count',
+        testimonialCards.length === 6,
+        `Expected 6 testimonial cards in #testimonials slider, found ${testimonialCards.length}`
+      );
+
+      // Test 2: Testimonials Card Structure (Comparison, Avatar, Service, Quote)
+      let cardsValid = true;
+      let cardDetails = [];
+      testimonialCards.forEach((card, idx) => {
+        const comp = card.querySelector('.testimonial-card__comparison');
+        const imgWrappers = card.querySelectorAll('.testimonial-card__img-wrapper img');
+        const labels = card.querySelectorAll('.testimonial-card__label');
+        const quote = card.querySelector('.testimonial-card__text');
+        const avatar = card.querySelector('.testimonial-card__avatar');
+        const name = card.querySelector('.testimonial-card__name');
+        const service = card.querySelector('.testimonial-card__service');
+
+        const valid = comp && imgWrappers.length === 2 && labels.length === 2 && quote && avatar && name && service;
+        if (!valid) cardsValid = false;
+        cardDetails.push(`Card ${idx + 1}: comp=${Boolean(comp)}, imgs=${imgWrappers.length}, labels=${labels.length}, quote=${Boolean(quote)}, avatar=${Boolean(avatar)}, name=${Boolean(name)}, service=${Boolean(service)}`);
+      });
+      assert('Testimonial Card Internal Structure', cardsValid, cardDetails.join('\n'));
+
+      // Test 3: HTML Bold Tags parsing on data-i18n-html elements
+      const i18nHtmlElems = doc.querySelectorAll('[data-i18n-html]');
+      let boldCount = 0;
+      let rawStringFails = [];
+      i18nHtmlElems.forEach(elem => {
+        const bolds = elem.querySelectorAll('strong');
+        boldCount += bolds.length;
+        if (elem.textContent.includes('<strong>') || elem.textContent.includes('</strong>')) {
+          rawStringFails.push(elem.dataset.i18nHtml);
+        }
+      });
+      assert(
+        'Keyword Bold HTML Element Parsing',
+        boldCount > 0 && rawStringFails.length === 0,
+        `Total <strong> tags parsed in DOM: ${boldCount}. Raw string leaks: ${rawStringFails.length > 0 ? rawStringFails.join(', ') : 'None'}`
+      );
+
+      // Test 4: Plain data-i18n elements DO NOT leak HTML tags
+      const i18nPlainElems = doc.querySelectorAll('[data-i18n]');
+      let plainLeakFails = [];
+      i18nPlainElems.forEach(elem => {
+        if (elem.textContent.includes('<strong>') || elem.textContent.includes('<br>')) {
+          plainLeakFails.push(elem.dataset.i18n);
+        }
+      });
+      assert(
+        'Plain i18n Data Attribute Integrity',
+        plainLeakFails.length === 0,
+        `Plain data-i18n elements containing raw HTML tags: ${plainLeakFails.length > 0 ? plainLeakFails.join(', ') : 'None (Pass)'}`
+      );
+
+      // Test 5: Language Switcher Toggle Dynamics (VI -> EN -> VI)
+      let langToggleSuccess = false;
+      let langToggleDetails = '';
+      try {
+        const enBtn = doc.querySelector('.lang-switcher [data-lang="en"]');
+        if (enBtn) {
+          enBtn.click();
+          const titleEN = doc.querySelector('#testimonials [data-i18n-html="testimonials.title"]').innerHTML;
+          const isEN = titleEN.includes('Trust Us') && titleEN.includes('Best Proof');
+
+          const viBtn = doc.querySelector('.lang-switcher [data-lang="vi"]');
+          viBtn.click();
+          const titleVI = doc.querySelector('#testimonials [data-i18n-html="testimonials.title"]').innerHTML;
+          const isVI = titleVI.includes('Tin Tưởng Chúng Tôi') && titleVI.includes('Minh Chứng Rõ Ràng Nhất');
+
+          langToggleSuccess = isEN && isVI;
+          langToggleDetails = `Switch to EN title: "${titleEN.trim()}"\nSwitch back to VI title: "${titleVI.trim()}"`;
+        }
+      } catch (err) {
+        langToggleDetails = err.message;
+      }
+      assert('Language Switcher (Dynamic VI/EN Toggle)', langToggleSuccess, langToggleDetails);
+
+      // Test 6: Header Breakpoint Compliance (<1024px Mobile vs >=1024px Desktop)
+      const desktopNav = doc.querySelector('header .hidden.md\\:flex');
+      const mobileBtn = doc.querySelector('#mobile-menu-btn.md\\:hidden');
+      const usesLgBreakpoint = desktopNav && desktopNav.classList.contains('lg:flex') && mobileBtn && mobileBtn.classList.contains('lg:hidden');
+      assert(
+        'Header Breakpoint Compliance (<1024px Mobile vs >=1024px Desktop)',
+        Boolean(usesLgBreakpoint),
+        `Header currently uses md: (768px) breakpoint instead of lg: (1024px). desktopNav has md:flex: ${Boolean(desktopNav)}, uses lg:flex: ${Boolean(usesLgBreakpoint)}`
+      );
+
+      // Render Results
+      resultsDiv.innerHTML = tests.map(t => `
+        <div class="test-card ${t.passed ? 'pass' : 'fail'}">
+          <div class="test-title">
+            <span>${t.name}</span>
+            <span class="status ${t.passed ? 'pass' : 'fail'}">${t.passed ? 'PASS' : 'FAIL'}</span>
+          </div>
+          <div class="details">${t.details}</div>
+        </div>
+      `).join('');
+    };
+  </script>
+</body>
+</html>
